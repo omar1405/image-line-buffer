@@ -108,14 +108,14 @@ on the CMC Microsystems VCAD cloud. Each row is one image width and border mode.
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | Vivado LUT | Vivado FF | Vivado Fmax (MHz) | Agilex 3 ALM | Agilex 3 FF | Agilex 3 Fmax (MHz) | ASAP7 area (µm²) | ASAP7 Fmax (MHz) | ASAP7 power (µW) |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| `w256_pad1` | DW=8, IMG_W=256, IMG_H=256, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w640_pad0` | DW=8, IMG_W=640, IMG_H=480, PAD=0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w640_pad1` | DW=8, IMG_W=640, IMG_H=480, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w640_pad2` | DW=8, IMG_W=640, IMG_H=480, PAD=2 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| `w1920_pad1` | DW=8, IMG_W=1920, IMG_H=1080, PAD=1 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| `w256_pad1` | DW=8, IMG_W=256, IMG_H=256, PAD=1 | 186 (64 as RAM) | 189 | 556 | 154, 1 M20K | 235 | 275 | 2,309.6 | 3,004 | 17,417.9 |
+| `w640_pad0` | DW=8, IMG_W=640, IMG_H=480, PAD=0 | 134, 1 BRAM | 180 | 518 | 154, 1 M20K | 236 | 262 | 5,998.5 | 2,892 | 42,686.0 |
+| `w640_pad1` | DW=8, IMG_W=640, IMG_H=480, PAD=1 | 143, 1 BRAM | 180 | 470 | 170, 1 M20K | 251 | 299 | 5,688.8 | 2,931 | 42,746.0 |
+| `w640_pad2` | DW=8, IMG_W=640, IMG_H=480, PAD=2 | 120, 1 BRAM | 180 | 558 | 166, 1 M20K | 238 | 298 | 6,090.0 | 2,931 | 42,822.7 |
+| `w1920_pad1` | DW=8, IMG_W=1920, IMG_H=1080, PAD=1 | 146, 1 BRAM | 186 | 510 | 188, 2 M20K | 275 | 245 | 16,762.9 | 2,562 | 126,904.0 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit.
-- **Agilex 3**: Quartus Prime Pro, part `Agilex 3`, all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e`, out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit.
+- **Agilex 3**: Quartus Pro 26.1.0 Build 110, part `A3CU135BB23CE6S`, all ports except the clock as virtual pins, restricted Fmax from the timing analyzer.
 - **ASAP7**: Design Compiler `compile_ultra`, ASAP7 7.5T RVT TT 0.7V 25C predictive 7 nm library. Synthesis only (no placement or wires), so the Fmax is optimistic. Power uses the tool's default switching activity, so treat it as a relative figure.
 - n/a means the run is missing or failed. Raw reports stay on the VM; the CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
